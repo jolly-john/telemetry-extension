@@ -11,6 +11,20 @@ Configure OpenTelemetry collector settings directly from VS Code.
 - **Validation**: Built-in URL validation to ensure your collector endpoint is properly formatted
 - **Default Endpoint**: Pre-configured with a sensible default endpoint
 
+## Quick Start
+
+If you want the same telemetry settings in a WSL shell, run:
+
+```bash
+source ./wsl-setup-otel.sh
+```
+
+The script will prompt you to confirm or change the collector endpoint, squad name, and product name, then export:
+
+- `OTEL_EXPORTER_OTLP_ENDPOINT`
+- `OTEL_EXPORTER_OTLP_PROTOCOL`
+- `OTEL_RESOURCE_ATTRIBUTES`
+
 ## Installation
 
 1. Open the workspace where you want to use this extension
@@ -120,6 +134,22 @@ npm run watch
 1. Press `F5` in VS Code (requires VS Code Extension Development Host to be available)
 2. A new VS Code window opens with the extension loaded
 3. Open a workspace and test the telemetry configuration UI
+
+### WSL environment setup script
+
+If you want the same telemetry settings in a WSL shell, use the helper script in the repo root:
+
+```bash
+source ./wsl-setup-otel.sh
+```
+
+The script prompts for the collector endpoint, squad name, and product name, then exports:
+
+- `OTEL_EXPORTER_OTLP_ENDPOINT`
+- `OTEL_EXPORTER_OTLP_PROTOCOL`
+- `OTEL_RESOURCE_ATTRIBUTES`
+
+It uses the same default collector endpoint as the extension and builds `OTEL_RESOURCE_ATTRIBUTES` in the form `org.squad=...,org.product=...`.
 
 ### Package as VSIX
 
