@@ -3,7 +3,7 @@
 set -euo pipefail
 
 DEFAULT_COLLECTOR_ENDPOINT="https://collectorv2.purpleocean-eb978143.uksouth.azurecontainerapps.io"
-DEFAULT_OTLP_PROTOCOL="http/protobuf"
+DEFAULT_OTLP_PROTOCOL="otlp-http"
 
 trim_whitespace() {
   local value="$1"
