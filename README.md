@@ -1,12 +1,13 @@
 # OpenTelemetry Telemetry Configuration Extension
 
-Configure environment variables for the OpenTelemetry collector directly from VS Code.
+Configure OpenTelemetry collector settings directly from VS Code.
 
 ## Features
 
 - **Easy Configuration UI**: Simple form to set your OpenTelemetry collector endpoint and resource attributes
 - **Persistent Settings**: Your configuration is saved in `.vscode/settings.json` and persists across sessions
 - **Squad & Product Tracking**: Add custom resource attributes to identify your team and product in telemetry
+- **Derived OTEL Resource Attributes**: The extension builds the equivalent `OTEL_RESOURCE_ATTRIBUTES` value for you, for example `export OTEL_RESOURCE_ATTRIBUTES="org.squad=Payments,org.product=Risk"`
 - **Validation**: Built-in URL validation to ensure your collector endpoint is properly formatted
 - **Default Endpoint**: Pre-configured with a sensible default endpoint
 
@@ -44,6 +45,7 @@ The configuration panel shows three fields:
 2. Optionally add your squad and product names
 3. Click **Save Configuration**
 4. You should see a success message confirming the settings were saved
+5. The derived `OTEL_RESOURCE_ATTRIBUTES` preview updates automatically
 
 ### Settings Storage
 
@@ -53,7 +55,8 @@ Your settings are saved in `.vscode/settings.json` under the `telemetry` namespa
 {
   "telemetry.otelCollectorEndpoint": "https://collector.example.com",
   "telemetry.resourceAttributes.squad": "Your Squad Name",
-  "telemetry.resourceAttributes.product": "Your Product Name"
+  "telemetry.resourceAttributes.product": "Your Product Name",
+  "telemetry.otelResourceAttributes": "org.squad=Your Squad Name,org.product=Your Product Name"
 }
 ```
 
@@ -72,7 +75,7 @@ This extension provides a UI for managing telemetry configuration settings that 
 - Other extensions that read the telemetry configuration
 - External processes that read the `.vscode/settings.json` file
 
-The actual telemetry collection and transmission to your OTEL collector is handled by the telemetry client in your environment (e.g., the OTEL collector itself).
+The extension also stores the derived `telemetry.otelResourceAttributes` value so other tools can use the same resource attributes string without recomputing it.
 
 ## Validation
 

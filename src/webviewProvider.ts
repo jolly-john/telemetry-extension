@@ -108,6 +108,12 @@ export class TelemetryConfigViewProvider implements vscode.WebviewViewProvider {
                 <small>Your product name for resource attributes (optional)</small>
               </div>
 
+              <div class="form-group preview-group">
+                <label>Derived OTEL_RESOURCE_ATTRIBUTES:</label>
+                <code id="resourceAttributesPreview" class="preview-value"></code>
+                <small>Equivalent to exporting OTEL_RESOURCE_ATTRIBUTES with org.squad and org.product.</small>
+              </div>
+
               <button type="submit" class="btn-primary">Save Configuration</button>
               <div id="message" class="message"></div>
             </form>
@@ -139,6 +145,7 @@ export class TelemetryConfigViewProvider implements vscode.WebviewViewProvider {
       if (payload.product !== undefined) {
         await this.settingsManager.setProduct(payload.product);
       }
+      await this.settingsManager.setResourceAttributes(payload.squad ?? '', payload.product ?? '');
 
       webview.postMessage({
         type: 'saveSuccess',

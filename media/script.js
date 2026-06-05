@@ -8,6 +8,7 @@
   const squadInput = document.getElementById('squad');
   const productInput = document.getElementById('product');
   const messageDiv = document.getElementById('message');
+  const resourceAttributesPreview = document.getElementById('resourceAttributesPreview');
 
   // Request settings when the view loads
   window.addEventListener('load', () => {
@@ -44,6 +45,8 @@
     if (settings.product) {
       productInput.value = settings.product;
     }
+
+    updatePreview(settings.resourceAttributesExport || buildExportLine(squadInput.value, productInput.value));
   }
 
   // Handle form submission
@@ -53,6 +56,7 @@
     const endpoint = endpointInput.value.trim();
     const squad = squadInput.value.trim();
     const product = productInput.value.trim();
+    updatePreview(buildExportLine(squad, product));
 
     // Basic validation
     if (!endpoint) {
@@ -83,5 +87,29 @@
         messageDiv.textContent = '';
       }, 3000);
     }
+  }
+
+  function buildExportLine(squad, product) {
+    const attributes = [];
+
+    if (squad) {
+      attributes.push(`org.squad=${escapeAttributeValue(squad)}`);
+    }
+
+    if (product) {
+      attributes.push(`org.product=${escapeAttributeValue(product)}`);
+    }
+
+    return attributes.length > 0
+      ? `export OTEL_RESOURCE_ATTRIBUTES="${attributes.join(',')}"`
+      : 'export OTEL_RESOURCE_ATTRIBUTES=""';
+  }
+
+  function escapeAttributeValue(value) {
+    return value.replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/"/g, '\\"');
+  }
+
+  function updatePreview(text) {
+    resourceAttributesPreview.textContent = text;
   }
 })();

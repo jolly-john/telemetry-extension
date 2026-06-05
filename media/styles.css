@@ -36,6 +36,13 @@ form {
   gap: 0.5rem;
 }
 
+.preview-group {
+  padding: 0.75rem;
+  border: 1px solid var(--vscode-widget-border, #3c3c3c);
+  border-radius: 6px;
+  background: var(--vscode-editor-inactiveSelectionBackground);
+}
+
 label {
   font-weight: 500;
   font-size: 0.95rem;
@@ -66,6 +73,18 @@ input[type="text"]::placeholder {
 small {
   font-size: 0.85rem;
   color: var(--vscode-descriptionForeground);
+}
+
+.preview-value {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-radius: 4px;
+  background: var(--vscode-textBlockQuote-background);
+  color: var(--vscode-editor-foreground);
+  overflow-x: auto;
+  white-space: pre;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 0.9rem;
 }
 
 button {

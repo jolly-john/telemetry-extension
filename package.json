@@ -1,8 +1,14 @@
 {
   "name": "telemetry-extension",
+  "publisher": "jometzg",
   "displayName": "OpenTelemetry Telemetry Configuration",
   "description": "Configure environment variables for the OpenTelemetry collector",
   "version": "0.0.1",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jometzg/telemetry-extension"
+  },
   "engines": {
     "vscode": "^1.75.0"
   },
@@ -27,6 +33,21 @@
           "name": "Telemetry Configuration",
           "when": "true"
         }
+      ],
+      "telemetryActivity": [
+        {
+          "id": "telemetryConfigView",
+          "name": "Telemetry Configuration"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "telemetryActivity",
+          "title": "Telemetry",
+          "icon": "media/icon.png"
+        }
       ]
     },
     "configuration": {
@@ -49,6 +70,12 @@
           "type": "string",
           "default": "",
           "description": "Your product name for telemetry resource attributes",
+          "scope": "window"
+        },
+        "telemetry.otelResourceAttributes": {
+          "type": "string",
+          "default": "",
+          "description": "Derived OTEL_RESOURCE_ATTRIBUTES value generated from squad and product",
           "scope": "window"
         }
       }

@@ -33,8 +33,7 @@ class SettingsManager {
      * Get the OTEL collector endpoint
      */
     getCollectorEndpoint() {
-        return this.config.get('otelCollectorEndpoint') ||
-            'https://collectorv2.purpleocean-eb978143.uksouth.azurecontainerapps.io';
+        return this.config.get('otelCollectorEndpoint') || SettingsManager.defaultCollectorEndpoint;
     }
     /**
      * Set the OTEL collector endpoint
@@ -71,14 +70,36 @@ class SettingsManager {
         await this.config.update('resourceAttributes.product', product, vscode.ConfigurationTarget.Workspace);
     }
     /**
+     * Get the derived OTEL_RESOURCE_ATTRIBUTES value.
+     */
+    getResourceAttributes() {
+        return this.config.get('otelResourceAttributes') || this.buildResourceAttributes(this.getSquad(), this.getProduct());
+    }
+    /**
+     * Persist the derived OTEL_RESOURCE_ATTRIBUTES value.
+     */
+    async setResourceAttributes(squad, product) {
+        const resourceAttributes = this.buildResourceAttributes(squad, product);
+        await this.config.update('otelResourceAttributes', resourceAttributes, vscode.ConfigurationTarget.Workspace);
+    }
+    /**
      * Get all settings as an object
      */
     getAll() {
         return {
             endpoint: this.getCollectorEndpoint(),
             squad: this.getSquad(),
-            product: this.getProduct()
+            product: this.getProduct(),
+            resourceAttributes: this.getResourceAttributes(),
+            resourceAttributesExport: this.getResourceAttributesExport()
         };
+    }
+    /**
+     * Build the OTEL_RESOURCE_ATTRIBUTES string from the current squad/product values.
+     */
+    getResourceAttributesExport() {
+        const resourceAttributes = this.getResourceAttributes();
+        return resourceAttributes ? `export OTEL_RESOURCE_ATTRIBUTES="${resourceAttributes}"` : 'export OTEL_RESOURCE_ATTRIBUTES=""';
     }
     /**
      * Validate URL format
@@ -100,6 +121,20 @@ class SettingsManager {
             return false;
         }
     }
+    buildResourceAttributes(squad, product) {
+        const attributes = [];
+        if (squad.trim()) {
+            attributes.push(`org.squad=${this.escapeResourceAttributeValue(squad.trim())}`);
+        }
+        if (product.trim()) {
+            attributes.push(`org.product=${this.escapeResourceAttributeValue(product.trim())}`);
+        }
+        return attributes.join(',');
+    }
+    escapeResourceAttributeValue(value) {
+        return value.replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/"/g, '\\"');
+    }
 }
 exports.SettingsManager = SettingsManager;
+SettingsManager.defaultCollectorEndpoint = 'https://collectorv2.purpleocean-eb978143.uksouth.azurecontainerapps.io';
 //# sourceMappingURL=settingsManager.js.map
